@@ -2,7 +2,7 @@ use std::marker::PhantomData;
 
 use crate::{
     calibration_kind::{
-        CORRECT_MICRO, CORRECT_MILLIS, CORRECT_NANO, CORRECT_PICO, CalibrationKind, CalibrationObject,
+        CORRECT_MILLIS, CORRECT_NANO, CORRECT_PICO, CalibrationKind, CalibrationObject,
     }, resolutions::{Resolution, ResolutionSearch}, util::calc_res,
 };
 
@@ -51,10 +51,10 @@ impl ResolutionSearch for E192<El08b> {
         // has to be in the same unit (e.g. CurrentAdc is in nA, the offsets are in A, so we multiply by CORRECT_NANO)
         match ck {
             CalibrationKind::CurrentAdc => match range_id {
-                0 => Some(Resolution::new(calc_res(1.0, 16) * CORRECT_MICRO)),
-                1 => Some(Resolution::new(calc_res(100.0, 16) * CORRECT_NANO)),
-                2 => Some(Resolution::new(calc_res(10.0, 16) * CORRECT_NANO)),
-                3 => Some(Resolution::new(calc_res(1.0, 16) * CORRECT_NANO)),
+                0 => Some(Resolution::new(calc_res(250.0, 16) * CORRECT_PICO)),
+                1 => Some(Resolution::new(calc_res(2.5, 16) * CORRECT_NANO)),
+                2 => Some(Resolution::new(calc_res(25.0, 16) * CORRECT_NANO)),
+                3 => Some(Resolution::new(calc_res(250.0, 16) * CORRECT_NANO)),
                 _ => None,
             },
             CalibrationKind::VoltageAdc => match range_id {
